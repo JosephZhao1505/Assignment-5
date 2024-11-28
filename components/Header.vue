@@ -1,7 +1,11 @@
+<script setup>
+  import { RouterLink } from 'vue-router';
+</script>
+
 <template>
     <div class="TopBar">
     <a href="#" class="Logo">
-      <img src="/SiteLogo.png" alt="BrokeFlix Logo">
+      <RouterLink to="/"><img src="/SiteLogo.png" alt="BrokeFlix Logo"></RouterLink>
     </a>
     <button class="Button">Trending</button>
     <button class="Button">Popular</button>
