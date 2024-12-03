@@ -1,27 +1,36 @@
 <script setup>
 import axios from "axios";
-import { useRouter } from "vue-router";
+import { ref, onMounted } from 'vue';
 
-const router = useRouter();
-const response = await axios.get(`https://api.themoviedb.org/3/movie/now_playing?api_key=${import.meta.env.VITE_TMDB_KEY}`);
+const response = ref(null);
+const numbers = ref([]);
 
-function getMovieDetails(id) {
-    router.push(`/movies/${id}`)
-}
+numbers.value = (() => {
+  const set = new Set();
+
+  while (true) {
+    set.add(Math.floor(Math.random() * 19));
+
+    if (set.size === 3) {
+      return set;
+    }
+  }
+})();
+
+onMounted(async () => {
+  response.value = await axios.get(`https://api.themoviedb.org/3/movie/now_playing?api_key=${import.meta.env.VITE_TMDB_KEY}`);
+})
 </script>
 
 <template>
   <div class="movie-gallery">
-    <h1>Now Playing</h1>
-    <div class="movie-list">
-      <div v-for="movie in response.data.results" :key="movie.id" class="movie-card" @click="getMovieDetails(movie.id)">
-        <img :src="`https://image.tmdb.org/t/p/w500${movie.poster_path}`" alt="Movie Poster" class="movie-poster" />
-        <p class="movie-title">{{ movie.title }}</p>
+    <div v-if="response" class="movie-list">
+      <div v-for="number in numbers" :key="response.data.results[number].id" class="movie-card">
+        <img :src="`https://image.tmdb.org/t/p/w500${response.data.results[number].poster_path}`" alt="Movie Poster" class="movie-poster" />
+        <p class="movie-title">{{ response.data.results[number].title }}</p>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

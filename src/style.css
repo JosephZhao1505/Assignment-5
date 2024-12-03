@@ -16,13 +16,7 @@ body {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.Logo img {
-  height: 50px;
-  background-color: gray;
-  border-radius: 5px;
-}
-
-.Button, .AccountButton button {
+.Button {
   background-color: gray;
   color: black;
   border: none;
@@ -32,9 +26,10 @@ body {
   transition: 0.3s;
   border-radius: 5px;
   margin: 0 5px;
+  text-decoration: none;
 }
 
-.Button:hover, .AccountButton button:hover {
+.Button:hover {
   background-color: #cc5140;
 }
 
@@ -54,33 +49,6 @@ h3 {
   font-size: 1px;
   margin-top: 15px;
   color: #444;
-}
-
-form {
-  margin-top: 20px;
-}
-
-input[type="text"] {
-  padding: 10px;
-  font-size: 1rem;
-  width: 250px;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-  margin-right: 10px;
-}
-
-button[type="submit"] {
-  background-color: #333;
-  color: #fff;
-  border: none;
-  padding: 10px 15px;
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-button[type="submit"]:hover {
-  background-color: #555;
 }
 
 .MoviePosters {
@@ -163,3 +131,26 @@ footer nav a:hover {
   font-size: 0.9em;
   line-height: 1.4;
 }  
+
+.movie-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.movie-list {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.movie-card {
+  width: 150px;
+  text-align: center;
+}
+
+.movie-poster {
+  width: 100%;
+  height: auto;
+}
+
