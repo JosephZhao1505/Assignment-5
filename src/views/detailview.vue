@@ -7,15 +7,6 @@ const route = useRoute();
 const response = await axios.get(`https://api.themoviedb.org/3/movie/${route.params.id}?api_key=${import.meta.env.VITE_TMDB_KEY}&append_to_response=videos`);
 console.log(response.data);
 
-const languageMapping = {
-  en: 'English',
-  ko: 'Korean',
-  es: 'Spanish',
-  fr: 'French',
-};
-
-const languageCode = 'en'; // Example code
-const formattedLanguage = languageMapping[languageCode] || languageCode;
 </script>
 
 <template>
@@ -34,7 +25,7 @@ const formattedLanguage = languageMapping[languageCode] || languageCode;
           <p class="movie-release-date">Release Date: {{ response.data.release_date }}</p>
           <p class="movie-runtime">Runtime: {{ response.data.runtime }} minutes</p>
           <p class="movie-vote-average">{{ response.data.vote_average }}/10 from {{ response.data.vote_count }} reviews</p>
-          <p class="movie-original-language">Original Language: {{ formattedLanguage }}</p>
+          <p class="movie-original-language">Original Language: {{ response.data.original_language }}</p>
           <button class="movie-site" @click="openMovieSite">Official Movie Site</button>
         </div>
       </div>
