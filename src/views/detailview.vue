@@ -1,27 +1,53 @@
 <script setup>
 import axios from "axios";
 import { useRoute } from "vue-router";
+import Header from "../../components/Header.vue";
 
 const route = useRoute();
 const response = await axios.get(`https://api.themoviedb.org/3/movie/${route.params.id}?api_key=${import.meta.env.VITE_TMDB_KEY}&append_to_response=videos`);
 console.log(response.data);
+
+const languageMapping = {
+  en: 'English',
+  ko: 'Korean',
+  es: 'Spanish',
+  fr: 'French',
+};
+
+const languageCode = 'en'; // Example code
+const formattedLanguage = languageMapping[languageCode] || languageCode;
 </script>
 
 <template>
+  <Header />
   <div class="movie-detail">
-    <h1 class="movie-title">{{ response.data.original_title }}</h1>
-    <p class="movie-overview">{{ response.data.overview }}</p>
-    <p class="movie-release-date">Release Date: {{ response.data.release_date }}</p>
-    <a class="movie-site" :href="response.data.homepage" target="_blank">Official Movie Site</a>
-    <img :src="`https://image.tmdb.org/t/p/w500${response.data.poster_path}`" alt="Movie Poster" class="movie-poster" />
+    <div class="movie-content">
+      <div class="movie-info">
+        <div class="movie-poster-container">
+          <img :src="`https://image.tmdb.org/t/p/w500${response.data.poster_path}`" alt="Movie Poster" class="movie-poster" />
+          <p class="movie-tagline"><i>{{ response.data.tagline }}</i></p>
+        </div>
 
-    <h2 class="trailers-title">Trailers</h2>
-    <div class="trailers-container">
-      <div v-for="trailer in response.data.videos.results" :key="trailer.id" class="trailer-tile">
-        <a :href="`https://www.youtube.com/watch?v=${trailer.key}`" target="_blank">
-          <img :src="`https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg`" alt="Trailer"
-            class="trailer-thumbnail" />
-        </a>
+        <div class="movie-details">
+          <h1 class="movie-title">{{ response.data.original_title }}</h1>
+          <p class="movie-overview">{{ response.data.overview }}</p>
+          <p class="movie-release-date">Release Date: {{ response.data.release_date }}</p>
+          <p class="movie-runtime">Runtime: {{ response.data.runtime }} minutes</p>
+          <p class="movie-vote-average">{{ response.data.vote_average }}/10 from {{ response.data.vote_count }} reviews</p>
+          <p class="movie-original-language">Original Language: {{ formattedLanguage }}</p>
+          <button class="movie-site" @click="openMovieSite">Official Movie Site</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="trailers-section">
+      <h2 class="trailers-title">Trailers</h2>
+      <div class="trailers-container">
+        <div v-for="trailer in response.data.videos.results" :key="trailer.id" class="trailer-tile">
+          <a :href="`https://www.youtube.com/watch?v=${trailer.key}`" target="_blank">
+            <img :src="`https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg`" alt="Trailer Thumbnail" class="trailer-thumbnail" />
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -29,75 +55,126 @@ console.log(response.data);
 
 <style scoped>
 .movie-detail {
+  font-family: Arial, sans-serif;
   padding: 20px;
-  color: white;
-  background-color: #141414; /* Dark background for the detail view */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.movie-content {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-image: linear-gradient(gray,lightgray);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.movie-poster-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.movie-poster {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.movie-tagline {
+  font-style: italic;
+  color: #777;
+  margin-top: 15px;
+}
+
+.movie-details {
+  margin-top: 20px;
 }
 
 .movie-title {
-  font-size: 2.5rem;
+  font-size: 2.5em;
+  font-weight: bold;
   margin-bottom: 10px;
-  color: #e50914; /* Netflix red */
 }
 
 .movie-overview {
-  font-size: 1.2rem;
-  margin-bottom: 10px;
+  font-size: 1.1em;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 15px;
 }
 
-.movie-release-date {
-  font-size: 1rem;
-  margin-bottom: 20px;
+.movie-release-date, .movie-runtime, .movie-vote-average, .movie-original-language {
+  font-size: 1.2em;
+  margin-bottom: 8px;
+}
+
+.movie-original-language {
+  color: #757575;
 }
 
 .movie-site {
   display: inline-block;
-  margin-bottom: 20px;
-  padding: 10px 15px;
-  background-color: #e50914; /* Netflix red */
+  margin-top: 15px;
+  font-size: 1.2em;
+  padding: 12px 20px;
+  background-color: gray;
   color: white;
-  text-decoration: none;
-  border-radius: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 .movie-site:hover {
-  background-color: #f01212; /* Darker red on hover */
+  background-color: #005bb5;
 }
 
-.movie-poster {
-  width: 25%;
-  border-radius: 10px;
-  margin-bottom: 20px;
+.trailers-section {
+  margin-top: 40px;
 }
 
 .trailers-title {
-  font-size: 2rem;
-  margin-top: 40px;
-  margin-bottom: 20px;
+  font-size: 2em;
   text-align: center;
+  margin-bottom: 20px;
 }
 
 .trailers-container {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 15px; /* Space between trailer tiles */
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .trailer-tile {
-  background-color: #222;
-  border-radius: 10px;
+  position: relative;
+  width: 300px;
+  height: 170px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   overflow: hidden;
-  transition: transform 0.2s;
-  width: 200px; /* Fixed width for trailer tiles */
-}
-
-.trailer-tile:hover {
-  transform: scale(1.05); /* Scale effect on hover */
 }
 
 .trailer-thumbnail {
-  width: 100%; /* Full width of the tile */
-  height: auto; /* Maintain aspect ratio */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.trailer-tile:hover .trailer-thumbnail {
+  transform: scale(1.05);
 }
 </style>

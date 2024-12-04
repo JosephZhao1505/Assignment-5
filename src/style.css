@@ -7,34 +7,21 @@ body {
   padding: 0;
 }
 
-.TopBar {
-  background-color: black;
-  padding: 15px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.Logo img {
-  height: 50px;
-  background-color: gray;
-  border-radius: 5px;
-}
-
-.Button, .AccountButton button {
+.button {
   background-color: gray;
   color: black;
   border: none;
   padding: 8px 15px;
-  font-size: 16px;
+  font-size: 20px;
+  font-weight: bold;
   cursor: pointer;
   transition: 0.3s;
   border-radius: 5px;
   margin: 0 5px;
+  text-decoration: none;
 }
 
-.Button:hover, .AccountButton button:hover {
+.button:hover {
   background-color: #cc5140;
 }
 
@@ -55,111 +42,3 @@ h3 {
   margin-top: 15px;
   color: #444;
 }
-
-form {
-  margin-top: 20px;
-}
-
-input[type="text"] {
-  padding: 10px;
-  font-size: 1rem;
-  width: 250px;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-  margin-right: 10px;
-}
-
-button[type="submit"] {
-  background-color: #333;
-  color: #fff;
-  border: none;
-  padding: 10px 15px;
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-button[type="submit"]:hover {
-  background-color: #555;
-}
-
-.MoviePosters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 10px;
-  padding: 20px;
-}
-
-.MoviePosters img {
-  width: 22%;
-  height: auto;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  border-radius: 8px;
-}
-
-.MoviePosters img:hover {
-  transform: scale(1.05);
-}
-
-footer {
-  background-color: #333;
-  color: #f2f2f2;
-  padding: 20px;
-  text-align: center;
-  font-size: 0.9rem;
-  margin-top: 30px;
-}
-
-footer p {
-  margin: 5px 0;
-  font-style: italic;
-}
-
-footer nav a {
-  color: #bada55;
-  margin: 0 10px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-footer nav a:hover {
-  text-decoration: underline;
-}
-
-.HeroSectionBanner {
-  width: 80%;
-  max-width: 600px;
-  height: auto;
-  margin: 20px auto;
-  display: block;
-}
-
-.spacing {
-  margin-bottom: 5%;
-}
-
-.ReasonsToJoin {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-}
-
-.Reasons {
-  background: linear-gradient(lightgray,gray);
-  border-radius: 10px;
-  width: 220px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-.Reasons h2 {
-  font-size: 1.2em;
-  margin-bottom: 10px;
-}
-
-.Reasons p {
-  font-size: 0.9em;
-  line-height: 1.4;
-}  
