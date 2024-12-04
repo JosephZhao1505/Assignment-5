@@ -9,3 +9,30 @@
     </nav>
     </footer>
 </template>
+
+<style scoped>
+footer {
+  background-color: #333;
+  color: #f2f2f2;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 30px;
+}
+
+footer p {
+  margin: 5px 0;
+  font-style: italic;
+}
+
+footer nav a {
+  color: #bada55;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer nav a:hover {
+  text-decoration: underline;
+}
+</style>

@@ -2,7 +2,7 @@
 
 <template>
   <div>
-    <h1>Brokeflix Sign Up</h1>
+    <h1>Brokeflix SignUp</h1>
   </div>
 </template>
 

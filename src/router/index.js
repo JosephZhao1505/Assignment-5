@@ -1,16 +1,16 @@
 import { createWebHistory, createRouter } from 'vue-router'
-import Homeview from '../views/homeview.vue';
-import Moviesview from '../views/moviesview.vue';
-import Registerview from '../views/registerview.vue';
-import Loginview from '../views/loginview.vue';
-import Detailview from '../views/detailview.vue';
+import HomeView from '../views/HomeView.vue';
+import RegisterView from '../views/RegisterView.vue';
+import LoginView from '../views/LoginView.vue';
+import MoviesView from '../views/MoviesView.vue';
+import DetailView from '../views/DetailView.vue';
 
 const routes = [
-    {path: '/', component: Homeview},
-    {path: '/movies', component: Moviesview},
-    {path: '/register', component: Registerview},
-    {path: '/login', component: Loginview},
-    { path: '/movies/:id', component: Detailview},
+    { path: '/', component: HomeView },
+    { path: '/register', component: RegisterView },
+    { path: '/login', component: LoginView },
+    { path: '/movies', component: MoviesView },
+    { path: '/movies/:id', component: DetailView },
 ]
 
 const router = createRouter({
